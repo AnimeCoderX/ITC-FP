@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMax — Ticket Inquiry</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark cinema-navbar sticky-top">
+    <div class="container">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot"></span>
+        <span>Cine<span class="brand-accent">Max</span></span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link cinema-nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link cinema-nav-link" href="index.html#now-showing">Now Showing</a></li>
+          <li class="nav-item"><a class="nav-link cinema-nav-link" href="showtimes.html">Showtimes</a></li>
+          <li class="nav-item"><a class="nav-link cinema-nav-link active" href="inquiry.html">Ticket Inquiry</a></li>
+        </ul>
+        <a href="showtimes.html" class="btn btn-cinema-outline btn-sm px-3">View Showtimes</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header-banner">
+    <div class="container">
+      <div class="section-kicker">Box Office Desk</div>
+      <h1 class="section-title mb-1">Ticket &amp; Group Booking Inquiry</h1>
+      <p class="text-secondary mb-0">Reserve seats, request group discounts, or confirm your selected showtime.</p>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-5">
+        <div class="panel-card mb-4">
+          <div class="section-kicker">Live Estimate</div>
+          <h4 class="font-display fs-3 text-uppercase mb-3">Booking Summary</h4>
+          <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+            <span class="text-secondary">Selected Movie</span>
+            <strong id="summaryMovie">Not selected</strong>
+          </div>
+          <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+            <span class="text-secondary">Ticket Count</span>
+            <strong id="summaryTickets">1 ticket</strong>
+          </div>
+          <div class="d-flex justify-content-between pt-3">
+            <span class="text-secondary">Estimated Total</span>
+            <span id="summaryTotal" class="fs-5 fw-bold" style="color: var(--accent-amber);">Rs 0</span>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h6 class="fw-semibold mb-3">Box Office Info</h6>
+          <ul class="small text-secondary mb-0 d-flex flex-column gap-2 ps-3">
+            <li>Priority seat hold for up to 30 minutes before showtime.</li>
+            <li>Zero convenience fee on inquiries confirmed at the counter.</li>
+            <li>Corporate &amp; student group bookings available for 8+ seats.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="panel-card">
+          <h4 class="font-display fs-3 text-uppercase mb-3">Submit Your Request</h4>
+          <div id="inquirySuccess" class="alert alert-success d-none mb-4" role="alert"></div>
+
+          <form id="inquiryForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="name" class="form-label small text-secondary">Full Name</label>
+                <input type="text" class="form-control cinema-input" id="name" placeholder="Syed Haider" required>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label small text-secondary">Email Address</label>
+                <input type="email" class="form-control cinema-input" id="email" placeholder="you@example.com" required>
+              </div>
+              <div class="col-md-7">
+                <label for="movie" class="form-label small text-secondary">Movie</label>
+                <select class="form-select cinema-input" id="movie" required>
+                  <option value="">Choose a movie...</option>
+                  <option value="Starfall">Starfall (Rs 800)</option>
+                  <option value="Desert Heist">Desert Heist (Rs 700)</option>
+                  <option value="Monsoon Love">Monsoon Love (Rs 600)</option>
+                  <option value="Night Shift">Night Shift (Rs 650)</option>
+                </select>
+              </div>
+              <div class="col-md-5">
+                <label for="tickets" class="form-label small text-secondary">Number of Tickets</label>
+                <input type="number" class="form-control cinema-input" id="tickets" min="1" max="10" value="1" required>
+              </div>
+              <div class="col-12">
+                <label for="message" class="form-label small text-secondary">Showtime / Seat Notes</label>
+                <textarea class="form-control cinema-input" id="message" rows="3" placeholder="Preferred seats (e.g. A3, A4) or special request..."></textarea>
+              </div>
+              <div class="col-12 pt-2">
+                <button type="submit" class="btn btn-cinema-primary w-100 py-2">Confirm Ticket Inquiry</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cinema-footer">
+    <div class="container d-flex flex-wrap justify-content-between small">
+      <span>&copy; 2026 CineMax Multiplex.</span>
+      <a class="footer-link" href="index.html">Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,339 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CineMax — Now Showing &amp; Tickets</title>
+  <title>CineMax - Now Showing</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark cinema-navbar sticky-top">
+  <nav class="navbar navbar-expand-md navbar-dark navbar-cinema sticky-top">
     <div class="container">
-      <a class="brand-logo" href="index.html">
-        <span class="brand-dot"></span>
-        <span>Cine<span class="brand-accent">Max</span></span>
-      </a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
-          <li class="nav-item"><a class="nav-link cinema-nav-link active" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link cinema-nav-link" href="#now-showing">Now Showing</a></li>
-          <li class="nav-item"><a class="nav-link cinema-nav-link" href="showtimes.html">Showtimes</a></li>
-          <li class="nav-item"><a class="nav-link cinema-nav-link" href="inquiry.html">Ticket Inquiry</a></li>
-        </ul>
-        <a href="showtimes.html" class="btn btn-cinema-primary btn-sm px-3">Book Tickets</a>
+      <a class="navbar-brand fw-bold" href="index.html">CINE<span class="brand-accent">MAX</span></a>
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <a class="nav-link text-white fw-semibold" href="index.html">Home</a>
+        <a class="nav-link text-secondary" href="#now-showing">Movies</a>
+        <a class="nav-link text-secondary" href="showtimes.html">Showtimes</a>
+        <a class="btn btn-cinema btn-sm" href="inquiry.html">Ticket Inquiry</a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Slider -->
-  <section class="hero-slider-wrap">
-    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
-      <div class="carousel-indicators hero-indicators">
-        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
-      </div>
-
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <div class="hero-slide-item">
-            <img src="assets/starfall.jpg" class="hero-slide-bg" alt="Starfall">
-            <div class="hero-slide-overlay"></div>
-            <div class="container hero-slide-content">
-              <div class="col-lg-7">
-                <div class="hero-tag-row">
-                  <span class="hero-format-tag">IMAX 3D</span>
-                  <span>&bull;</span>
-                  <span>&#9733; 8.8</span>
-                  <span>&bull;</span>
-                  <span>Now Showing</span>
-                </div>
-                <h1 class="hero-title">Starfall</h1>
-                <div class="hero-meta">
-                  <span>Sci-Fi Adventure</span>
-                  <span>&middot; 128 min</span>
-                  <span>&middot; Rs 800</span>
-                </div>
-                <p class="hero-desc">Beyond the outer rim, humanity's last ark discovers a signal from home. Experience every frame in 4K Laser IMAX.</p>
-                <div class="d-flex flex-wrap gap-3">
-                  <a href="showtimes.html?movie=starfall" class="btn btn-cinema-primary px-4">Book Seats</a>
-                  <button type="button" class="btn btn-cinema-outline px-4" data-hero-details="starfall">Movie Details</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="carousel-item">
-          <div class="hero-slide-item">
-            <img src="assets/desert-heist.jpg" class="hero-slide-bg" alt="Desert Heist">
-            <div class="hero-slide-overlay"></div>
-            <div class="container hero-slide-content">
-              <div class="col-lg-7">
-                <div class="hero-tag-row">
-                  <span class="hero-format-tag">Dolby Atmos</span>
-                  <span>&bull;</span>
-                  <span>&#9733; 8.4</span>
-                  <span>&bull;</span>
-                  <span>Trending</span>
-                </div>
-                <h1 class="hero-title">Desert Heist</h1>
-                <div class="hero-meta">
-                  <span>High-Octane Action</span>
-                  <span>&middot; 115 min</span>
-                  <span>&middot; Rs 700</span>
-                </div>
-                <p class="hero-desc">One armored convoy. Zero margin for error across 400 miles of scorching dunes and relentless sandstorms.</p>
-                <div class="d-flex flex-wrap gap-3">
-                  <a href="showtimes.html?movie=desert-heist" class="btn btn-cinema-primary px-4">Book Seats</a>
-                  <button type="button" class="btn btn-cinema-outline px-4" data-hero-details="desert-heist">Movie Details</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="carousel-item">
-          <div class="hero-slide-item">
-            <img src="assets/monsoon-love.jpg" class="hero-slide-bg" alt="Monsoon Love">
-            <div class="hero-slide-overlay"></div>
-            <div class="container hero-slide-content">
-              <div class="col-lg-7">
-                <div class="hero-tag-row">
-                  <span class="hero-format-tag">4K Laser</span>
-                  <span>&bull;</span>
-                  <span>&#9733; 8.5</span>
-                  <span>&bull;</span>
-                  <span>Audience Choice</span>
-                </div>
-                <h1 class="hero-title">Monsoon Love</h1>
-                <div class="hero-meta">
-                  <span>Romantic Drama</span>
-                  <span>&middot; 104 min</span>
-                  <span>&middot; Rs 600</span>
-                </div>
-                <p class="hero-desc">Two strangers, one rain-soaked evening, and a melody neither can forget inside Screen 3 Gold Lounge.</p>
-                <div class="d-flex flex-wrap gap-3">
-                  <a href="showtimes.html?movie=monsoon-love" class="btn btn-cinema-primary px-4">Book Seats</a>
-                  <button type="button" class="btn btn-cinema-outline px-4" data-hero-details="monsoon-love">Movie Details</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="carousel-item">
-          <div class="hero-slide-item">
-            <img src="assets/night-shift.jpg" class="hero-slide-bg" alt="Night Shift">
-            <div class="hero-slide-overlay"></div>
-            <div class="container hero-slide-content">
-              <div class="col-lg-7">
-                <div class="hero-tag-row">
-                  <span class="hero-format-tag">Dolby Atmos</span>
-                  <span>&bull;</span>
-                  <span>&#9733; 8.6</span>
-                  <span>&bull;</span>
-                  <span>Critics Pick</span>
-                </div>
-                <h1 class="hero-title">Night Shift</h1>
-                <div class="hero-meta">
-                  <span>Neo-Noir Thriller</span>
-                  <span>&middot; 98 min</span>
-                  <span>&middot; Rs 650</span>
-                </div>
-                <p class="hero-desc">Every distress call after midnight hides a clue the city wants buried. Catch the late-night screening at 21:00.</p>
-                <div class="d-flex flex-wrap gap-3">
-                  <a href="showtimes.html?movie=night-shift" class="btn btn-cinema-primary px-4">Book Seats</a>
-                  <button type="button" class="btn btn-cinema-outline px-4" data-hero-details="night-shift">Movie Details</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous slide">
-        <span class="hero-control-btn">&lsaquo;</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next slide">
-        <span class="hero-control-btn">&rsaquo;</span>
-      </button>
-    </div>
-
-    <div class="slider-thumbs-bar">
-      <div class="container">
-        <div class="row g-2">
-          <div class="col-6 col-md-3">
-            <button type="button" class="slider-thumb-pill active">
-              <img src="assets/starfall.jpg" alt="Starfall">
-              <div>
-                <div class="slider-thumb-title">Starfall</div>
-                <div class="slider-thumb-sub">Sci-Fi &middot; Rs 800</div>
-              </div>
-            </button>
-          </div>
-          <div class="col-6 col-md-3">
-            <button type="button" class="slider-thumb-pill">
-              <img src="assets/desert-heist.jpg" alt="Desert Heist">
-              <div>
-                <div class="slider-thumb-title">Desert Heist</div>
-                <div class="slider-thumb-sub">Action &middot; Rs 700</div>
-              </div>
-            </button>
-          </div>
-          <div class="col-6 col-md-3">
-            <button type="button" class="slider-thumb-pill">
-              <img src="assets/monsoon-love.jpg" alt="Monsoon Love">
-              <div>
-                <div class="slider-thumb-title">Monsoon Love</div>
-                <div class="slider-thumb-sub">Romance &middot; Rs 600</div>
-              </div>
-            </button>
-          </div>
-          <div class="col-6 col-md-3">
-            <button type="button" class="slider-thumb-pill">
-              <img src="assets/night-shift.jpg" alt="Night Shift">
-              <div>
-                <div class="slider-thumb-title">Night Shift</div>
-                <div class="slider-thumb-sub">Thriller &middot; Rs 650</div>
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Now Showing Section -->
-  <section id="now-showing" class="container py-5">
-    <div class="row align-items-end g-3 mb-3">
-      <div class="col-lg-6">
-        <div class="section-kicker">In Theatres Today</div>
-        <h2 class="section-title mb-0">Now Showing</h2>
-      </div>
-      <div class="col-lg-6 d-flex flex-wrap justify-content-lg-end align-items-center gap-2">
-        <input id="movieSearch" type="search" class="form-control form-control-sm cinema-input" style="max-width: 215px;" placeholder="Search title or genre...">
-        <a href="showtimes.html" class="btn btn-cinema-outline btn-sm">Full Schedule</a>
-      </div>
-    </div>
-
-    <div class="filter-tab-bar mb-4">
-      <button type="button" class="filter-tab active" data-genre="All">All Movies</button>
-      <button type="button" class="filter-tab" data-genre="Sci-Fi">Sci-Fi</button>
-      <button type="button" class="filter-tab" data-genre="Action">Action</button>
-      <button type="button" class="filter-tab" data-genre="Romance">Romance</button>
-      <button type="button" class="filter-tab" data-genre="Thriller">Thriller</button>
-    </div>
-
-    <div id="movieGrid" class="row g-4"></div>
-  </section>
-
-  <!-- Coming Soon Horizontal Slider -->
-  <section class="coming-soon-section py-5">
+  <!-- Hero Banner -->
+  <section class="hero-banner">
     <div class="container">
-      <div class="d-flex justify-content-between align-items-end mb-4">
-        <div>
-          <div class="section-kicker">Upcoming Slate</div>
-          <h2 class="section-title mb-0">Coming Soon</h2>
+      <div class="col-lg-7">
+        <span class="badge text-bg-warning mb-2">IMAX 3D &middot; Now Showing</span>
+        <h1 class="display-4 fw-bold">Experience Cinema Like Never Before</h1>
+        <p class="lead text-light-emphasis mb-4">Book your seats for the latest blockbusters at CineMax Multiplex.</p>
+        <div class="d-flex gap-2">
+          <a href="showtimes.html" class="btn btn-cinema px-4">View Showtimes</a>
+          <a href="inquiry.html" class="btn btn-outline-light px-4">Book Tickets</a>
         </div>
-        <span class="text-secondary small d-none d-sm-inline">Scroll sideways &rarr;</span>
       </div>
-      <div id="spotlightTrack" class="spotlight-track"></div>
     </div>
   </section>
 
-  <!-- Architectural Experience Grid -->
+  <!-- Horizontal Featured Movies Slider -->
   <section class="container py-5">
-    <div class="mb-4">
-      <div class="section-kicker">The Multiplex</div>
-      <h2 class="section-title mb-0">Screens &amp; Sound</h2>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">Featured Slider</h2>
+      <small class="text-secondary">Scroll sideways &rarr;</small>
     </div>
-    <div class="row g-0 experience-grid">
-      <div class="col-sm-6 col-lg-3 experience-cell">
-        <div class="experience-num">01</div>
-        <h6 class="fw-bold mb-1">4K Laser IMAX</h6>
-        <p class="small text-secondary mb-0">Dual laser projection on curved wall-to-wall screens.</p>
+    <div class="movie-slider">
+      <div class="slider-item">
+        <img src="assets/starfall.jpg" alt="Starfall">
+        <div class="p-3">
+          <h5 class="mb-1">Starfall</h5>
+          <p class="small text-secondary mb-2">Sci-Fi &middot; 128 min &middot; Rs 800</p>
+          <a href="showtimes.html" class="btn btn-cinema btn-sm">Book Seats</a>
+        </div>
       </div>
-      <div class="col-sm-6 col-lg-3 experience-cell">
-        <div class="experience-num">02</div>
-        <h6 class="fw-bold mb-1">Dolby Atmos</h6>
-        <p class="small text-secondary mb-0">360-degree overhead spatial audio calibrated per row.</p>
+      <div class="slider-item">
+        <img src="assets/desert-heist.jpg" alt="Desert Heist">
+        <div class="p-3">
+          <h5 class="mb-1">Desert Heist</h5>
+          <p class="small text-secondary mb-2">Action &middot; 115 min &middot; Rs 700</p>
+          <a href="showtimes.html" class="btn btn-cinema btn-sm">Book Seats</a>
+        </div>
       </div>
-      <div class="col-sm-6 col-lg-3 experience-cell">
-        <div class="experience-num">03</div>
-        <h6 class="fw-bold mb-1">Gold Recliners</h6>
-        <p class="small text-secondary mb-0">Wide leather seating in Screen 3 with table service.</p>
+      <div class="slider-item">
+        <img src="assets/monsoon-love.jpg" alt="Monsoon Love">
+        <div class="p-3">
+          <h5 class="mb-1">Monsoon Love</h5>
+          <p class="small text-secondary mb-2">Romance &middot; 104 min &middot; Rs 600</p>
+          <a href="showtimes.html" class="btn btn-cinema btn-sm">Book Seats</a>
+        </div>
       </div>
-      <div class="col-sm-6 col-lg-3 experience-cell">
-        <div class="experience-num">04</div>
-        <h6 class="fw-bold mb-1">Live Seat Map</h6>
-        <p class="small text-secondary mb-0">Select exact A1&ndash;E8 seats online with zero double-booking.</p>
+      <div class="slider-item">
+        <img src="assets/night-shift.jpg" alt="Night Shift">
+        <div class="p-3">
+          <h5 class="mb-1">Night Shift</h5>
+          <p class="small text-secondary mb-2">Thriller &middot; 98 min &middot; Rs 650</p>
+          <a href="showtimes.html" class="btn btn-cinema btn-sm">Book Seats</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Movie Details Modal -->
-  <div class="modal fade cinema-modal" id="movieDetailModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content overflow-hidden">
-        <div class="row g-0">
-          <div class="col-md-5">
-            <img id="detailImage" src="" alt="" class="w-100 h-100" style="object-fit: cover; min-height: 240px;">
+  <!-- Now Showing Card Grid -->
+  <section id="now-showing" class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="h3 fw-bold mb-0">Now Showing</h2>
+      <a href="showtimes.html" class="btn btn-outline-light btn-sm">Full Schedule</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card cinema-card h-100">
+          <img src="assets/starfall.jpg" class="card-img-top" alt="Starfall">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Starfall</h5>
+            <p class="small text-secondary mb-3 flex-grow-1">Sci-Fi &middot; 128 min &middot; Rs 800</p>
+            <a href="showtimes.html" class="btn btn-cinema w-100">Get Tickets</a>
           </div>
-          <div class="col-md-7 p-4 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-start mb-1">
-              <h4 id="detailTitle" class="font-display fs-2 text-uppercase mb-0"></h4>
-              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div id="detailMeta" class="small mb-3" style="color: var(--accent-amber);"></div>
-            <p id="detailSynopsis" class="text-secondary flex-grow-1 mb-4"></p>
-            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary border-opacity-25">
-              <span id="detailPrice" class="fw-bold text-white"></span>
-              <a id="detailBookLink" href="showtimes.html" class="btn btn-cinema-primary">Choose Showtime</a>
-            </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card cinema-card h-100">
+          <img src="assets/desert-heist.jpg" class="card-img-top" alt="Desert Heist">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Desert Heist</h5>
+            <p class="small text-secondary mb-3 flex-grow-1">Action &middot; 115 min &middot; Rs 700</p>
+            <a href="showtimes.html" class="btn btn-cinema w-100">Get Tickets</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card cinema-card h-100">
+          <img src="assets/monsoon-love.jpg" class="card-img-top" alt="Monsoon Love">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Monsoon Love</h5>
+            <p class="small text-secondary mb-3 flex-grow-1">Romance &middot; 104 min &middot; Rs 600</p>
+            <a href="showtimes.html" class="btn btn-cinema w-100">Get Tickets</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card cinema-card h-100">
+          <img src="assets/night-shift.jpg" class="card-img-top" alt="Night Shift">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Night Shift</h5>
+            <p class="small text-secondary mb-3 flex-grow-1">Thriller &middot; 98 min &middot; Rs 650</p>
+            <a href="showtimes.html" class="btn btn-cinema w-100">Get Tickets</a>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <footer class="cinema-footer">
+  <footer class="cinema-footer text-center py-4">
     <div class="container">
-      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
-        <div class="col-md-5">
-          <div class="brand-logo mb-2">
-            <span class="brand-dot"></span>
-            <span>Cine<span class="brand-accent">Max</span></span>
-          </div>
-          <p class="small mb-0" style="max-width: 340px;">Multiplex cinema featuring IMAX 3D, Dolby Atmos, and real-time seat selection.</p>
-        </div>
-        <div class="col-6 col-md-3">
-          <h6 class="text-white fw-semibold mb-3">Explore</h6>
-          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-            <li><a class="footer-link" href="index.html">Now Showing</a></li>
-            <li><a class="footer-link" href="showtimes.html">Showtimes Schedule</a></li>
-            <li><a class="footer-link" href="inquiry.html">Ticket Inquiry</a></li>
-          </ul>
-        </div>
-        <div class="col-6 col-md-4">
-          <h6 class="text-white fw-semibold mb-3">Screens &amp; Hours</h6>
-          <div class="small">Screen 1 (IMAX) &bull; Screen 2 (Dolby) &bull; Screen 3 (Gold)</div>
-          <div class="small mt-2">Daily Shows: 14:00 &ndash; 22:30</div>
-        </div>
-      </div>
-      <div class="pt-3 d-flex flex-wrap justify-content-between small">
-        <span>&copy; 2026 CineMax Multiplex.</span>
-        <span>ITC Final Project</span>
-      </div>
+      <small>&copy; 2026 CineMax Multiplex &middot; ITC Final Project</small>
     </div>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js"></script>
 </body>
 </html>

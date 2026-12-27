@@ -45,10 +45,11 @@
       <div class="col-lg-7">
         <div class="cinema-card p-4">
           <h1 class="h3 fw-bold mb-3">Ticket Inquiry</h1>
-          <form action="#" method="post">
+          <p id="notice" role="status">This form only checks your details. Use the Python console to book a seat.</p>
+          <form onsubmit="event.preventDefault(); document.getElementById('notice').textContent = 'Details checked. No inquiry was sent or seat booked.';">
             <div class="mb-3">
               <label for="name" class="form-label">Full Name</label>
-              <input type="text" class="form-control" id="name" name="name" required>
+              <input type="text" class="form-control" id="name" name="name" pattern=".*\S.*" maxlength="100" required>
             </div>
             <div class="mb-3">
               <label for="email" class="form-label">Email</label>
@@ -72,7 +73,7 @@
               <label for="message" class="form-label">Message</label>
               <textarea class="form-control" id="message" name="message" rows="3"></textarea>
             </div>
-            <button type="submit" class="btn btn-cinema w-100">Submit Inquiry</button>
+            <button type="submit" class="btn btn-cinema w-100">Check Details</button>
           </form>
         </div>
       </div>

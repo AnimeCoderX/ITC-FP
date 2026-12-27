@@ -1,9 +1,13 @@
+import os
+from getpass import getpass
+
 import mysql.connector
 
+# Both programs use the same local MySQL settings.
 DB_CONFIG = {
     "host": "localhost",
-    "user": "root",
-    "password": "syedhaider",
+    "port": int(os.getenv("MYSQL_PORT", "3306")),
+    "user": os.getenv("MYSQL_USER", "root"),
     "database": "movie_booking",
 }
 
@@ -12,6 +16,8 @@ SEATS_PER_ROW = 8
 
 
 def get_conn():
+    if "password" not in DB_CONFIG:
+        DB_CONFIG["password"] = os.getenv("MYSQL_PASSWORD") or getpass("MySQL password: ")
     return mysql.connector.connect(**DB_CONFIG)
 
 
@@ -41,7 +47,7 @@ def get_booked_seats(screen_id):
 
 
 def show_seat_grid(booked):
-    print("\n    " + " ".join(str(c + 1) for c in range(SEATS_PER_ROW)))
+    print("\n     " + "   ".join(str(c + 1) for c in range(SEATS_PER_ROW)))
     for r in range(ROWS):
         letter = chr(ord("A") + r)
         line = []
@@ -63,36 +69,53 @@ def book_seat(screen_id, name, phone, seat_code):
         )
         conn.commit()
         print(f"Booked seat {seat_code} for {name}.")
-    except mysql.connector.IntegrityError:
+    except mysql.connector.IntegrityError as error:
+        if error.errno != 1062:  # Only a duplicate key means the seat was taken.
+            raise
         print("Seat was just taken. Please choose another.")
     finally:
         conn.close()
 
 
 def valid_seat(code, booked):
-    if len(code) < 2 or code[0].upper() not in "ABCDE":
+    # A1 and A01 must never represent two different bookings.
+    code = code.upper()
+    if len(code) != 2 or code[0] not in "ABCDE":
         return False
-    if not code[1:].isdigit():
-        return False
-    num = int(code[1:])
-    return 1 <= num <= SEATS_PER_ROW and code.upper() not in booked
+    return code[1] in "12345678" and code not in booked
 
 
 def main():
     print("=== Movie Ticket Booking ===")
     showtimes = list_showtimes()
-    valid_ids = {row[0] for row in showtimes}
+    if not showtimes:
+        print("No showtimes available.")
+        return
+    valid_ids = {str(row[0]) for row in showtimes}
     while True:
         raw = input("\nEnter showtime ID: ").strip()
-        if raw.isdigit() and int(raw) in valid_ids:
+        if raw in valid_ids:
             screen_id = int(raw)
             break
         print("No showtime with that ID. Try again.")
     booked = get_booked_seats(screen_id)
     show_seat_grid(booked)
 
-    name = input("Customer name: ")
-    phone = input("Phone: ")
+    if len(booked) == ROWS * SEATS_PER_ROW:
+        print("This showtime is fully booked.")
+        return
+
+    while True:
+        name = input("Customer name: ").strip()
+        if 1 <= len(name) <= 100:
+            break
+        print("Enter a name of up to 100 characters.")
+    while True:
+        phone = input("Phone: ").strip()
+        digits = phone.replace("-", "").replace(" ", "").removeprefix("+")
+        if len(phone) <= 20 and digits.isascii() and digits.isdigit() and 7 <= len(digits) <= 15:
+            break
+        print("Enter 7 to 15 digits, with optional spaces, hyphens or a leading +.")
     while True:
         seat = input("Choose seat (e.g. A3): ").strip().upper()
         if valid_seat(seat, booked):
@@ -100,6 +123,7 @@ def main():
         print("Invalid or already booked seat.")
 
     book_seat(screen_id, name, phone, seat)
+
 
 if __name__ == "__main__":
     main()

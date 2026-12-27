@@ -85,7 +85,7 @@ body {
 /* Static 5x8 Seat Grid */
 .seat-box {
   display: inline-block;
-  width: 34px;
+  width: min(34px, calc(12.5% - 4px));
   padding: 4px 0;
   margin: 2px;
   text-align: center;

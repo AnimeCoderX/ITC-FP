@@ -44,11 +44,20 @@ INSERT INTO Screens (movie_id, screen_name, show_time) VALUES
 (3, 'Screen 3', '18:00'),
 (4, 'Screen 2', '21:00');
 
--- Sample booking
+-- Demonstration bookings, not historical sales.
 INSERT INTO Bookings (screen_id, customer_name, phone, seat_code, tickets_sold) VALUES
 (1, 'Ali Khan', '0300-1234567', 'A1', 1),
 (1, 'Sara Ahmed', '0321-7654321', 'A2', 1),
 (2, 'Hamza Raza', '0333-1112223', 'C3', 1);
+
+-- LAST_INSERT_ID() returns the first ID from the sample insert above.
+SET @sample_id = LAST_INSERT_ID();
+START TRANSACTION;
+UPDATE Bookings SET phone = '0300-0000000' WHERE booking_id = @sample_id;
+SELECT booking_id, customer_name, phone FROM Bookings WHERE booking_id = @sample_id;
+DELETE FROM Bookings WHERE booking_id = @sample_id;
+SELECT COUNT(*) AS remaining_sample_rows FROM Bookings WHERE booking_id = @sample_id;
+ROLLBACK;  -- Undo both examples so all three sample bookings remain.
 
 -- Ticket details using INNER JOIN
 SELECT b.booking_id, b.customer_name, m.title, s.screen_name, s.show_time, b.seat_code, m.ticket_price

@@ -1,22 +1,15 @@
 import os
-import sys
 
 import matplotlib
 
 matplotlib.use("Agg")  # save charts to file, works without a display
 import matplotlib.pyplot as plt
-import mysql.connector
 import numpy as np
 from sklearn.linear_model import LinearRegression
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "python"))
-from booking import DB_CONFIG  # reuse the same DB settings as the booking system
+from booking import get_conn
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-
-
-def get_conn():
-    return mysql.connector.connect(**DB_CONFIG)
 
 
 def load_screen_sales():
@@ -78,7 +71,7 @@ def main():
     model = train_revenue_model(sales)
 
     print("=== Revenue Estimator (Linear Regression: tickets sold -> revenue) ===")
-    print(f"Slope (avg revenue per ticket): Rs {model.coef_[0]:.2f}")
+    print(f"Slope (estimated revenue per additional ticket): Rs {model.coef_[0]:.2f}")
     print(f"Intercept: Rs {model.intercept_:.2f}")
     for tickets in (10, 25, 50):
         est = model.predict([[tickets]])[0]

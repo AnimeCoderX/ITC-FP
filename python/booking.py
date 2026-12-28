@@ -16,6 +16,7 @@ SEATS_PER_ROW = 8
 
 
 def get_conn():
+    # Ask once per run if the password is missing from the environment.
     if "password" not in DB_CONFIG:
         DB_CONFIG["password"] = os.getenv("MYSQL_PASSWORD") or getpass("MySQL password: ")
     return mysql.connector.connect(**DB_CONFIG)
@@ -24,6 +25,7 @@ def get_conn():
 def list_showtimes():
     conn = get_conn()
     cur = conn.cursor()
+    # Join each showtime with its movie to display the title and ticket price.
     cur.execute("""
         SELECT s.screen_id, m.title, s.screen_name, s.show_time, m.ticket_price
         FROM Screens s
@@ -40,7 +42,9 @@ def list_showtimes():
 def get_booked_seats(screen_id):
     conn = get_conn()
     cur = conn.cursor()
+    # The same seat can be available at a different showtime.
     cur.execute("SELECT seat_code FROM Bookings WHERE screen_id = %s", (screen_id,))
+    # Each result is a one-item tuple. Collect the seat codes in a set for quick lookup.
     booked = {row[0] for row in cur.fetchall()}
     conn.close()
     return booked
@@ -48,6 +52,7 @@ def get_booked_seats(screen_id):
 
 def show_seat_grid(booked):
     print("\n     " + "   ".join(str(c + 1) for c in range(SEATS_PER_ROW)))
+    # The outer loop selects a row (A to E). The inner loop builds its seats (1 to 8).
     for r in range(ROWS):
         letter = chr(ord("A") + r)
         line = []
@@ -62,14 +67,17 @@ def book_seat(screen_id, name, phone, seat_code):
     conn = get_conn()
     cur = conn.cursor()
     try:
+        # Pass the values separately for the %s placeholders. Each seat is one ticket.
         cur.execute(
             "INSERT INTO Bookings (screen_id, customer_name, phone, seat_code, tickets_sold) "
             "VALUES (%s, %s, %s, %s, 1)",
             (screen_id, name, phone, seat_code),
         )
+        # Save the booking so the next run shows this seat as taken.
         conn.commit()
         print(f"Booked seat {seat_code} for {name}.")
     except mysql.connector.IntegrityError as error:
+        # Someone else may have booked the seat since we displayed the grid.
         if error.errno != 1062:  # Only a duplicate key means the seat was taken.
             raise
         print("Seat was just taken. Please choose another.")
@@ -91,6 +99,7 @@ def main():
     if not showtimes:
         print("No showtimes available.")
         return
+    # input() returns text, so compare it with the IDs as strings.
     valid_ids = {str(row[0]) for row in showtimes}
     while True:
         raw = input("\nEnter showtime ID: ").strip()
@@ -101,6 +110,7 @@ def main():
     booked = get_booked_seats(screen_id)
     show_seat_grid(booked)
 
+    # Stop before asking for customer details if no seat is available.
     if len(booked) == ROWS * SEATS_PER_ROW:
         print("This showtime is fully booked.")
         return
@@ -112,6 +122,7 @@ def main():
         print("Enter a name of up to 100 characters.")
     while True:
         phone = input("Phone: ").strip()
+        # Check the digits but keep the original phone formatting for storage.
         digits = phone.replace("-", "").replace(" ", "").removeprefix("+")
         if len(phone) <= 20 and digits.isascii() and digits.isdigit() and 7 <= len(digits) <= 15:
             break
@@ -125,5 +136,6 @@ def main():
     book_seat(screen_id, name, phone, seat)
 
 
+# Importing get_conn in revenue_model.py should not start a booking.
 if __name__ == "__main__":
     main()

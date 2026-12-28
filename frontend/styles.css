@@ -28,7 +28,7 @@ body {
   color: #ffffff;
 }
 
-/* Hero Banner */
+/* The dark gradient behind the heading keeps the text readable over the poster. */
 .hero-banner {
   background: linear-gradient(90deg, rgba(11, 12, 15, 0.92) 35%, rgba(11, 12, 15, 0.55) 100%),
     url("assets/starfall.jpg") center/cover no-repeat;
@@ -36,7 +36,7 @@ body {
   border-bottom: 1px solid #222633;
 }
 
-/* Simple Horizontal Featured Slider */
+/* Let visitors scroll sideways and snap each poster to the start of the slider. */
 .movie-slider {
   display: flex;
   gap: 1rem;
@@ -69,6 +69,7 @@ body {
   overflow: hidden;
 }
 
+/* Crop posters to fill the card without stretching the image. */
 .cinema-card img {
   height: 200px;
   object-fit: cover;
@@ -85,6 +86,7 @@ body {
 /* Static 5x8 Seat Grid */
 .seat-box {
   display: inline-block;
+  /* Each seat gets up to one eighth of the row minus its two 2px side margins. */
   width: min(34px, calc(12.5% - 4px));
   padding: 4px 0;
   margin: 2px;

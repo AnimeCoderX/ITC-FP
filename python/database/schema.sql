@@ -1,6 +1,8 @@
+-- Run this setup once. The sample rows assume a fresh database with IDs starting at 1.
 CREATE DATABASE IF NOT EXISTS movie_booking;
 USE movie_booking;
 
+-- Store each movie's details once so all its showtimes share the same price.
 CREATE TABLE Movies (
     movie_id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(100) NOT NULL,
@@ -9,6 +11,7 @@ CREATE TABLE Movies (
     ticket_price DECIMAL(8,2) NOT NULL
 );
 
+-- Each screen_id identifies one showtime. A movie can have several showtimes.
 CREATE TABLE Screens (
     screen_id INT AUTO_INCREMENT PRIMARY KEY,
     movie_id INT NOT NULL,
@@ -19,6 +22,7 @@ CREATE TABLE Screens (
     FOREIGN KEY (movie_id) REFERENCES Movies(movie_id)
 );
 
+-- The screen_id foreign key links each customer booking to a showtime.
 CREATE TABLE Bookings (
     booking_id INT AUTO_INCREMENT PRIMARY KEY,
     screen_id INT NOT NULL,
@@ -27,6 +31,7 @@ CREATE TABLE Bookings (
     seat_code VARCHAR(5) NOT NULL,
     tickets_sold INT NOT NULL DEFAULT 1,
     booked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    -- B4 can be sold at different showtimes but only once per showtime.
     UNIQUE KEY uniq_seat (screen_id, seat_code),
     FOREIGN KEY (screen_id) REFERENCES Screens(screen_id)
 );
@@ -52,6 +57,7 @@ INSERT INTO Bookings (screen_id, customer_name, phone, seat_code, tickets_sold) 
 
 -- LAST_INSERT_ID() returns the first ID from the sample insert above.
 SET @sample_id = LAST_INSERT_ID();
+-- Run the UPDATE and DELETE together so ROLLBACK can undo both changes.
 START TRANSACTION;
 UPDATE Bookings SET phone = '0300-0000000' WHERE booking_id = @sample_id;
 SELECT booking_id, customer_name, phone FROM Bookings WHERE booking_id = @sample_id;
@@ -59,7 +65,7 @@ DELETE FROM Bookings WHERE booking_id = @sample_id;
 SELECT COUNT(*) AS remaining_sample_rows FROM Bookings WHERE booking_id = @sample_id;
 ROLLBACK;  -- Undo both examples so all three sample bookings remain.
 
--- Ticket details using INNER JOIN
+-- Follow the booking to its showtime, then to the movie for the title and price.
 SELECT b.booking_id, b.customer_name, m.title, s.screen_name, s.show_time, b.seat_code, m.ticket_price
 FROM Bookings b
 INNER JOIN Screens s ON b.screen_id = s.screen_id

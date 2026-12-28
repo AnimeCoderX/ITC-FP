@@ -21,6 +21,7 @@
   </nav>
 
   <main class="container py-5">
+    <!-- Bootstrap stacks the ticket rates above the form on smaller screens. -->
     <div class="row g-4">
       <div class="col-lg-5">
         <div class="cinema-card p-4 mb-3">
@@ -46,6 +47,7 @@
         <div class="cinema-card p-4">
           <h1 class="h3 fw-bold mb-3">Ticket Inquiry</h1>
           <p id="notice" role="status">This form only checks your details. Use the Python console to book a seat.</p>
+          <!-- The browser validates the fields first. preventDefault() keeps the data on this page. -->
           <form onsubmit="event.preventDefault(); document.getElementById('notice').textContent = 'Details checked. No inquiry was sent or seat booked.';">
             <div class="mb-3">
               <label for="name" class="form-label">Full Name</label>

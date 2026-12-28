@@ -1,8 +1,5 @@
 import os
 
-import matplotlib
-
-matplotlib.use("Agg")  # save charts to file, works without a display
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.linear_model import LinearRegression
@@ -68,7 +65,10 @@ def plot_bookings_per_movie(rows, path):
     plt.xlabel("Movie")
     plt.ylabel("Number of bookings")
     plt.tight_layout()
+    # Save the chart before opening the same figure in a popup.
     plt.savefig(path, dpi=120)
+    print(f"\nChart saved to: {path}")
+    plt.show()
     plt.close()
 
 
@@ -87,7 +87,6 @@ def main():
     # Save the chart beside this script regardless of where the command is run.
     chart_path = os.path.join(HERE, "bookings_per_movie.png")
     plot_bookings_per_movie(load_bookings_per_movie(), chart_path)
-    print(f"\nChart saved to: {chart_path}")
 
 
 if __name__ == "__main__":
